@@ -13,23 +13,27 @@
     color: #006600;
 }
 
+/* ================= CARDS (RESPONSIVE GRID) ================= */
+
 .cards {
-    display: flex;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
     padding-bottom: 40px;
 }
 
 .card {
     width: 250px;
     height: 350px;
-    background-color: #ffffff;
-    margin: 20px;
+    background-color: #fff;
     border-radius: 15px;
     text-align: center;
-    padding: 0px 5px;
-    justify-content: center;
-    box-shadow: 3px 3px 20px rgba(0, 0, 0, 0.864);
+    padding: 0 5px;
+    box-shadow: 3px 3px 20px rgba(0,0,0,0.864);
     transition: 0.3s;
+    margin: 0 auto;
 }
 
 .card img {
@@ -37,43 +41,54 @@
     margin: 10px;
     border-radius: 10px;
     height: 260px;
+    object-fit: cover;
 }
 
 .card:hover {
     transform: scale(1.05);
 }
 
-/* ............. above is general styling used by multiple elements ......... */
+/* ================= NAVBAR ================= */
 
 nav {
     background-color: #006600;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    box-shadow: 0px 1px 20px #00000098;
     padding: 10px;
     position: fixed;
-    z-index: 1000;
     width: 100%;
+    z-index: 1000;
+    box-shadow: 0 1px 20px rgba(0,0,0,0.6);
 }
 
-nav ul,li {
+nav ul {
+    display: flex;
+    align-items: center;
+}
+
+nav ul li {
     list-style: none;
     margin-right: 30px;
-    display: flex;
 }
 
 nav ul a {
     text-decoration: none;
     color: white;
     padding: 5px;
-    transition: color 0.3s ease, background-color 0.3s ease;
+    transition: 0.3s;
+}
+
+nav li a:hover {
+    background-color: white;
+    color: #006600;
+    border-radius: 5px;
 }
 
 #logo-container {
     display: flex;
-    margin-left: 30px;
     align-items: center;
+    margin-left: 30px;
 }
 
 .logo {
@@ -81,15 +96,18 @@ nav ul a {
     height: 40px;
 }
 
-nav li a:hover {
-    background-color: #fff;
-    color: #006600;
-    border-radius: 5px;
+/* ================= HAMBURGER ================= */
+
+.menu-toggle {
+    display: none;
+    font-size: 24px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
 }
 
-
-/* .......navigation ends here ......... */
-
+/* ================= MAIN ================= */
 
 main {
     background-color: #008000;
@@ -112,7 +130,7 @@ main img {
     width: 220px;
 }
 
-/* ......... main portion ends here .......... */
+/* ================= JOURNEY ================= */
 
 #journey {
     padding: 30px 60px;
@@ -120,32 +138,25 @@ main img {
 
 #journey h3 {
     text-align: center;
-    text-transform: capitalize;
     font-size: 40px;
     font-weight: 300;
     color: #008000;
 }
 
-#dimg {
-    width: 350px;
-    height: 430px;
-    background-color: #793c3c;
-    border-radius: 30px;
-}
-
-#img-container {
-    margin-right: 120px;
-}
-
 #cont-2 {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 120px;
     margin-top: 40px;
 }
 
-#info-container {
-    margin-left: 120px;
-    margin-top: 65px;
+#dimg {
+    width: 320px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 30px;
 }
 
 .info {
@@ -175,9 +186,7 @@ main img {
     font-size: 12px;
 }
 
-/* ......... journey section ends here .......... */
-
-
+/* ================= NATIONAL SYMBOLS ================= */
 
 #national-symbols {
     background-color: #f3f3f3;
@@ -187,22 +196,12 @@ main img {
 .sec-heading {
     text-align: center;
     margin-bottom: 40px;
-    color: #006600;
     font-size: 40px;
-    text-transform: capitalize;
     font-weight: 300;
+    color: #006600;
 }
 
-/* ............ national symbol section ends ............ */
-
-
-#pak-heros {
-    padding-top: 40px;
-}
-
-
-/* .......... pak heros section ends here. ......... */
-
+/* ================= CELEBRATION ================= */
 
 #celebration {
     background-color: #008000;
@@ -212,15 +211,14 @@ main img {
 #celebrate {
     display: flex;
     justify-content: center;
-    padding-bottom: 5px;
+    flex-wrap: wrap;
 }
 
 .method {
     width: 390px;
     height: 350px;
-    margin: 5px;
-    border-radius: 15px;
     text-align: center;
+    margin: 5px;
 }
 
 #celebrate img {
@@ -229,14 +227,15 @@ main img {
     margin: 10px;
     border-radius: 10px;
 }
-/* ......... celebration portion ends .......... */
+
+/* ================= GALLERY ================= */
+
 #gallery {
     padding-top: 40px;
 }
 
 .txt {
     width: 80%;
-    display: block;
     margin: 0 auto;
     text-align: center;
     padding-bottom: 20px;
@@ -245,23 +244,25 @@ main img {
 .txt::after {
     content: "";
     display: block;
-    width: 50%; /* Border bottom width */
-    border-bottom: 2px solid #006400; /* Dark green border */
-    margin: 30px auto 0; /* Center the border and add spacing */
-}
-
-#gallery .txt p {
-    color: #767676;
+    width: 50%;
+    border-bottom: 2px solid #006400;
+    margin: 30px auto;
 }
 
 #gallery-container {
-    display: flex;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    max-width: 1100px;
+    margin: 0 auto;
+    gap: 20px;
+    padding-bottom: 50px;
 }
 
 #gallery-container img {
-    width: 250px;
-    margin: 20px;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    object-position: top;
     border-radius: 20px;
     transition: 0.3s;
 }
@@ -270,7 +271,7 @@ main img {
     transform: scale(1.1);
 }
 
-/* ......... gallery portion ends ........... */
+/* ================= FOOTER ================= */
 
 footer {
     background-color: #006600;
@@ -279,71 +280,100 @@ footer {
 .footer {
     display: flex;
     justify-content: space-between;
-    padding: 40px 20px;
-    font-size: 14px;
     width: 75%;
     margin: 0 auto;
+    padding: 40px 20px;
     border-bottom: 1px solid #018e01;
-}
-
-footer .f1 a {
-    display: block;
-    color: white;
-    text-decoration: none;
 }
 
 .foot {
     line-height: 2.5;
 }
 
-.white {
-    color: white;
-}
-
 .footer p {
     font-weight: 300;
 }
 
+.white {
+    color: white;
+}
+
 .footer .gold {
     font-size: 18px;
-    font-weight: 400;
     margin-bottom: 20px;
 }
 
-.footer .f2 {
-    color: white;
-    font-size: 20px;
-}
-
 #copy {
-    display: block;
-    margin: 0 auto;
-    width: 80%;
     text-align: center;
     padding: 40px 100px;
-}
-
-#copy p {
     color: white;
-    font-weight: 200;
     font-size: 14px;
-    align-items: center;
 }
 
-#copy div {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+/* ================= RESPONSIVE ================= */
+
+/* NAV COLLAPSE AT 1250px */
+@media (max-width: 1250px) {
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav ul {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background-color: #006600;
+        padding: 15px 20px;
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+
+    nav ul li {
+        margin: 10px 0;
+        width: 100%;
+    }
+
+    nav ul a {
+        text-align: left;
+    }
 }
 
-.foot i {
-    color: white;
+/* MOBILE */
+@media (max-width: 600px) {
+
+    main h1 {
+        font-size: 32px;
+    }
+
+    main #p1 {
+        font-size: 20px;
+    }
+
+    main img {
+        width: 160px;
+    }
+
+    #dimg,
+    #celebrate img,
+    .method,
+    #gallery-container img {
+        width: 90%;
+        height: auto;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    #copy {
+        padding: 20px;
+    }
 }
-
-.foot a:hover,i:hover {
-    color: #FFD700;
-    transform: scale(1.09);
-    transition: 0.3s;
-}
-
-

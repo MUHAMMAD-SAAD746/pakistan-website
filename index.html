@@ -12,7 +12,9 @@
         href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 
 <body>
@@ -22,8 +24,11 @@
             <h1 class="white">Pakistan</h1>
         </div>
 
+        <button class="menu-toggle" id="menu-toggle">
+            <i class="fa-solid fa-bars"></i>
+        </button>
 
-        <ul>
+        <ul id="nav-links">
             <li><a href="#home">home</a></li>
             <li><a href="#journey">history</a></li>
             <li><a href="#national-symbols">national symbols</a></li>
@@ -99,9 +104,7 @@
                 <img src="./Assets/images/markhor.jpg" alt="">
                 <p>Markhor</p>
             </div>
-        </div>
 
-        <div class="cards">
             <div class="card">
                 <img src="./Assets/images/shalwar qameez.jpg" alt="">
                 <p>Shalwar Kameez</p>
@@ -124,23 +127,23 @@
 
 
 
-    
+
     <section id="pak-heros">
         <h3 class="sec-heading">Heros of pakistan</h3>
-        <div class="cards">     <!-- id="cover"-->
-            <div class="card">  <!--class="box"-->
+        <div class="cards"> <!-- id="cover"-->
+            <div class="card"> <!--class="box"-->
                 <img src="./Assets/images/quaid e azam 3.jpg" alt="founder of pakistan">
                 <p>Founder of Pakistan</p>
             </div>
-            <div class="card">  <!--class="box"-->
+            <div class="card"> <!--class="box"-->
                 <img src="./Assets/images/allama iqbal.jpg" alt="">
                 <p>National Poet & <br> Philosopher</p>
             </div>
-            <div class="card">   <!--class="box"-->
+            <div class="card"> <!--class="box"-->
                 <img src="./Assets/images/fatima jinnah.jpg" alt="">
                 <p>Mother of the Nation</p>
             </div>
-            <div class="card">   <!--class="box"-->
+            <div class="card"> <!--class="box"-->
                 <img src="./Assets/images/liaquat ali khan.jpg" alt="">
                 <p>First Prime Minister</p>
             </div>
@@ -174,7 +177,12 @@
 
         <div class="txt">
             <p><strong class="green">Operation Bunyan-un-Marsous – 10 May 2025</strong> <br>
-                On 10 May 2025, Pakistan launched <em class="green">Operation Bunyan-un-Marsous</em> in response to Indian aggression. Named after a Qur’anic phrase meaning “a solid, unbreakable wall,” the operation featured precise missile, drone, and cyber strikes on key military targets. Pakistan’s Air Force shot down <em class="green">six Indian jets</em>, including <em class="green">three Rafale, one MiG-29, and two Sukhoi Su-30</em>. The swift, coordinated action demonstrated Pakistan’s unity, strength, and resolve to defend its sovereignty.
+                On 10 May 2025, Pakistan launched <em class="green">Operation Bunyan-un-Marsous</em> in response to
+                Indian aggression. Named after a Qur’anic phrase meaning “a solid, unbreakable wall,” the operation
+                featured precise missile, drone, and cyber strikes on key military targets. Pakistan’s Air Force shot
+                down <em class="green">six Indian jets</em>, including <em class="green">three Rafale, one MiG-29, and
+                    two Sukhoi Su-30</em>. The swift, coordinated action demonstrated Pakistan’s unity, strength, and
+                resolve to defend its sovereignty.
             </p>
         </div>
 
@@ -183,8 +191,7 @@
             <img src="./Assets/images/J10C squadrn.jpg" alt="">
             <img src="./Assets/images/navy.jpg" alt="">
             <img src="./Assets/images/PMA-1.jpg" alt="">
-        </div>
-        <div id="gallery-container">
+
             <img src="./Assets/images/PNS BABUR.png" alt="">
             <img src="./Assets/images/COAS.jpg" alt="chief of army staff">
             <img src="./Assets/images/DG ISPR.png" alt="DG ISPR Ahmed Shareef Chaudhry">
@@ -207,7 +214,8 @@
                 <div>
                     <a href=""><i class="fa-brands fa-facebook" class="white"></i></a>
                     <a href=""><i class="fa-brands fa-instagram" class="white"></i></a>
-                    <a href="https://www.linkedin.com/in/muhammad-saad-2b7b95370"><i class="fa-brands fa-square-linkedin"></i></a>
+                    <a href="https://www.linkedin.com/in/muhammad-saad-2b7b95370"><i
+                            class="fa-brands fa-square-linkedin"></i></a>
                 </div>
             </div>
 
@@ -225,6 +233,16 @@
             </div>
         </div>
     </footer>
+
+
+    <script>
+        const toggleBtn = document.getElementById("menu-toggle");
+        const navLinks = document.getElementById("nav-links");
+
+        toggleBtn.addEventListener("click", () => {
+            navLinks.classList.toggle("active");
+        });
+    </script>
 </body>
 
 </html>
